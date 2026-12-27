@@ -1,0 +1,62 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page-background);
+  color: var(--text-color);
+  font-family: 'Figtree', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  --page-background: #fafafa;
+  --panel-background: #ffffff;
+  --border-color: #f0f0f0;
+  --active-background: #f0f0f0;
+  --text-color: #111111;
+  --muted-text-color: #737373;
+  --control-hover: #f0f0f0;
+
+  min-height: 100vh;
+  background: var(--page-background);
+  color: var(--text-color);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.app-shell[data-theme='dark'] {
+  color-scheme: dark;
+  --page-background: #191919;
+  --panel-background: #232323;
+  --border-color: #303030;
+  --active-background: #232323;
+  --text-color: #f5f5f5;
+  --muted-text-color: #a3a3a3;
+  --control-hover: #232323;
+}
+
+.app-shell[data-theme='dark'] .project-preview-metadata,
+.app-shell[data-theme='dark'] .project-page-metadata,
+.app-shell[data-theme='dark'] .contact-note-meta span:first-child {
+  color: var(--muted-text-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell {
+    transition: none;
+  }
+}

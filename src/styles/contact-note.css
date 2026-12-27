@@ -1,0 +1,233 @@
+.contact-note-section {
+  position: relative;
+  display: grid;
+  min-height: clamp(440px, 52vh, 560px);
+  place-items: center;
+  padding: 72px 48px 88px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(17 17 17 / 5%);
+  overflow: hidden;
+}
+
+.contact-note-image-link {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  display: block;
+  width: min(100%, 400px);
+  filter: drop-shadow(0 16px 32px rgb(17 17 17 / 12%));
+  transform: translateX(-50%) rotate(-1deg);
+  transform-origin: center;
+  transition:
+    transform 420ms cubic-bezier(0.2, 1.35, 0.3, 1),
+    filter 220ms ease;
+}
+
+.contact-note-image-link:hover,
+.contact-note-image-link:focus-visible {
+  filter: drop-shadow(0 20px 36px rgb(17 17 17 / 20%));
+  transform: translate(-50%, -7px) scale(1.05) rotate(-0.4deg);
+}
+
+.contact-note-image-link:focus-visible {
+  outline: 2px solid #767676;
+  outline-offset: 4px;
+}
+
+.contact-note-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sidebar .contact-note-section.is-sidebar-note {
+  display: block;
+  flex: 0 0 216px;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sidebar .contact-note-section.is-sidebar-note .contact-note-meta,
+.sidebar .contact-note-section.is-sidebar-note .contact-note-links {
+  display: none;
+}
+
+.sidebar .contact-note-section.is-sidebar-note .contact-note-image-link {
+  bottom: -7px;
+  width: min(100%, 230px);
+  filter: drop-shadow(0 9px 15px rgb(17 17 17 / 15%));
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.sidebar .contact-note-section.is-sidebar-note .contact-note-image-link:hover,
+.sidebar .contact-note-section.is-sidebar-note .contact-note-image-link:focus-visible {
+  filter: drop-shadow(0 16px 22px rgb(17 17 17 / 22%));
+  transform: translate(-50%, -8px) scale(1.06) rotate(-0.5deg);
+}
+
+.app-shell[data-theme='dark'] .contact-note-section {
+  background: #232323;
+}
+
+.app-shell[data-theme='dark'] .contact-note-meta {
+  color: #f5f5f5;
+}
+
+.app-shell[data-theme='dark'] .contact-note-meta span:first-child {
+  color: #a3a3a3;
+}
+
+.contact-note-meta {
+  position: absolute;
+  top: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #111;
+  font-size: 13px;
+}
+
+.contact-note-meta span:first-child {
+  color: #777;
+  font-family: 'Cascadia Code', 'Cascadia Mono', monospace;
+}
+
+.contact-note-updated {
+  left: 48px;
+}
+
+.contact-note-location {
+  right: 48px;
+  text-align: right;
+}
+
+.contact-note-links {
+  position: absolute;
+  right: 48px;
+  bottom: 28px;
+  display: flex;
+  gap: 10px;
+}
+
+.contact-note-link {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dedede;
+  color: #343434;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.contact-note-link:hover {
+  transform: translateY(-3px);
+  background: #c7c7c7;
+  color: #111;
+}
+
+.app-shell[data-theme='dark'] .contact-note-link:hover {
+  background: #232323;
+  color: #f5f5f5;
+}
+
+.contact-note-link:focus-visible {
+  outline: 3px solid #767676;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .contact-note-section {
+    min-height: 480px;
+    padding: 68px 24px 88px;
+  }
+
+  .contact-note-image-link {
+    width: min(100%, 360px);
+  }
+
+  .contact-note-updated {
+    left: 24px;
+  }
+
+  .contact-note-location {
+    right: 24px;
+  }
+
+  .contact-note-links {
+    right: 24px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-note-section {
+    min-height: 460px;
+    padding: 72px 18px 84px;
+  }
+
+  .contact-note-image-link {
+    bottom: 70px;
+    width: min(100%, 300px);
+  }
+
+  .contact-note-meta {
+    top: 24px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .contact-note-updated {
+    left: 18px;
+  }
+
+  .contact-note-location {
+    right: 18px;
+  }
+
+  .contact-note-links {
+    right: 50%;
+    bottom: 18px;
+    gap: 8px;
+    transform: translateX(50%);
+  }
+
+  .contact-note-link {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-note-image-link,
+  .sidebar .contact-note-section.is-sidebar-note .contact-note-image-link {
+    transition: none;
+  }
+
+  .contact-note-image-link:hover,
+  .contact-note-image-link:focus-visible {
+    transform: translateX(-50%) rotate(-1deg);
+  }
+
+  .sidebar .contact-note-section.is-sidebar-note .contact-note-image-link:hover,
+  .sidebar .contact-note-section.is-sidebar-note .contact-note-image-link:focus-visible {
+    transform: translateX(-50%) rotate(-2deg);
+  }
+
+  .contact-note-link {
+    transition: none;
+  }
+
+  .contact-note-link:hover {
+    transform: none;
+  }
+}
+
+.main-content-stack > .contact-note-section {
+  display: none;
+}

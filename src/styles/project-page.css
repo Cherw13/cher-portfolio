@@ -1,0 +1,59 @@
+.project-page {
+  padding: 28px 36px 36px;
+}
+
+.project-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.project-page-title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.project-page-metadata {
+  margin: -2px 0 0;
+  color: #6a6a6a;
+  font-family: 'Cascadia Code', 'Cascadia Mono', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.project-page-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--panel-background);
+}
+
+.project-page-text-cover {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f4b2c7;
+}
+
+.project-page-text-cover .playground-cover-label {
+  font-size: clamp(36px, 6vw, 72px);
+}
+
+@media (max-width: 1023px) {
+  .project-page {
+    padding: 24px 20px;
+  }
+
+  .project-page-title {
+    font-size: 22px;
+  }
+}

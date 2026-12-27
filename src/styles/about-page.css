@@ -1,0 +1,291 @@
+.about-page {
+  padding: 28px 36px 48px;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+  max-width: 1160px;
+  margin: 12px auto 0;
+}
+
+.about-story-copy {
+  max-width: 680px;
+}
+
+.about-story-title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.about-story-body {
+  margin-top: 22px;
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.about-story-body p {
+  margin: 0;
+}
+
+.about-story-body p + p {
+  margin-top: 17px;
+}
+
+.about-story-body strong {
+  font-weight: 600;
+}
+
+.about-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1160px;
+  margin: 44px auto 0;
+}
+
+.about-experience-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--control-hover);
+  transition: background-color 180ms ease;
+}
+
+.about-experience-image img {
+  transition: transform 220ms ease;
+}
+
+.about-experience-card:hover {
+  background: color-mix(in srgb, var(--control-hover) 94%, var(--text-color));
+}
+
+.about-experience-card:hover .about-experience-image img {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.about-experience-title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.about-experience-description {
+  min-height: 30px;
+  margin: 3px 0 12px;
+  color: var(--muted-text-color);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.about-experience-image {
+  display: grid;
+  aspect-ratio: 3 / 2;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.about-experience-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.about-experience-roles {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--text-color);
+  font-size: 11px;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.about-experience-roles li {
+  position: relative;
+  padding-left: 11px;
+}
+
+.about-experience-roles li::before {
+  position: absolute;
+  top: 0.48em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted-text-color);
+  content: '';
+}
+
+.about-carousel {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.about-carousel-frame {
+  display: grid;
+  width: 100%;
+  max-height: min(64vh, 620px);
+  min-height: 300px;
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.about-carousel-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: about-photo-enter 220ms ease both;
+}
+
+.about-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.about-carousel-count {
+  color: var(--muted-text-color);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-carousel-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.about-carousel-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--control-hover);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.about-carousel-button:hover {
+  border-color: var(--border-color);
+  background: var(--panel-background);
+}
+
+.about-carousel-button:focus-visible {
+  outline: 2px solid var(--muted-text-color);
+  outline-offset: 2px;
+}
+
+.about-carousel-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+
+@keyframes about-photo-enter {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1199px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .about-carousel {
+    position: static;
+    width: min(100%, 560px);
+  }
+
+  .about-carousel-frame {
+    min-height: 0;
+  }
+
+  .about-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-page {
+    padding: 24px 20px 36px;
+  }
+
+  .about-layout {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .about-experience-card {
+    padding: 16px;
+  }
+
+  .about-story-title {
+    font-size: 27px;
+  }
+
+  .about-story-body {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .about-story-body p + p {
+    margin-top: 15px;
+  }
+
+  .about-carousel-frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-carousel-image,
+  .about-carousel-button,
+  .about-experience-card,
+  .about-experience-image img {
+    animation: none;
+    transition: none;
+  }
+
+  .about-experience-card:hover .about-experience-image img {
+    transform: none;
+  }
+}
