@@ -62,6 +62,10 @@
   transition: background-color 200ms ease;
 }
 
+.content-panel.is-card-stack {
+  background: transparent;
+}
+
 .content-page-scroll {
   flex: 1;
   min-height: 0;

@@ -43,8 +43,10 @@
 
 .sidebar .contact-note-section.is-sidebar-note {
   display: block;
-  flex: 0 0 216px;
-  min-height: 0;
+  /* Give up height before the sidebar text does, so the text is never cut off. */
+  flex: 0 1000 216px;
+  min-height: 90px;
+  container-type: size;
   padding: 0;
   overflow: visible;
   border-radius: 0;
@@ -59,7 +61,8 @@
 
 .sidebar .contact-note-section.is-sidebar-note .contact-note-image-link {
   bottom: -7px;
-  width: min(100%, 230px);
+  /* 1.155 is the note image's aspect ratio; this scales it to the space left. */
+  width: min(100%, 230px, calc((100cqh - 16px) * 1.155));
   filter: drop-shadow(0 9px 15px rgb(17 17 17 / 15%));
   transform: translateX(-50%) rotate(-2deg);
 }

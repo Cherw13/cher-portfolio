@@ -162,6 +162,16 @@
   outline-offset: 3px;
 }
 
+/* Takes the hint's space too, so the jersey lettering sits above the details card. */
+.profile-mascot {
+  --mascot-size: clamp(120px, 12vw, 132px);
+
+  display: block;
+  width: auto;
+  height: var(--mascot-size);
+  margin-bottom: 17px;
+}
+
 .profile-picture {
   position: absolute;
   top: 0;
@@ -203,6 +213,11 @@
   border-radius: 16px;
   background: var(--panel-background);
   overflow: visible;
+}
+
+/* The default dark --active-background matches the panel, which hides the chips. */
+.app-shell[data-theme='dark'] .sidebar-profile-details {
+  --active-background: #2e2e2e;
 }
 
 .sidebar-profile-details-scroll {
@@ -255,7 +270,8 @@
   margin: 0;
 }
 
-.sidebar-bio-links button {
+.sidebar-bio-links button,
+.sidebar-chip {
   padding: 3px 8px;
   border: 0;
   border-radius: 999px;
@@ -263,6 +279,9 @@
   color: var(--text-color);
   font: inherit;
   line-height: 1.3;
+}
+
+.sidebar-bio-links button {
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 }
@@ -283,6 +302,153 @@
 .sidebar-social-link:focus-visible {
   outline: 2px solid var(--muted-text-color);
   outline-offset: 2px;
+}
+
+.sidebar-about {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sidebar-about h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.sidebar-about ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-education-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-education-heading time {
+  margin-left: auto;
+  color: var(--muted-text-color);
+}
+
+.sidebar-about .sidebar-majors {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sidebar-majors li {
+  position: relative;
+  padding-left: 19px;
+}
+
+.sidebar-majors li::before {
+  position: absolute;
+  top: calc(0.725em - 5px);
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--major-color);
+  content: '';
+}
+
+.sidebar-major-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 150ms ease;
+}
+
+.sidebar-major-link:hover {
+  color: var(--muted-text-color);
+}
+
+.sidebar-major-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--muted-text-color);
+  outline-offset: 2px;
+}
+
+.sidebar-about .sidebar-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sidebar-project {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+}
+
+/* Role and Timeline share the first row; Tools starts the next one. */
+.sidebar-project-facts > :nth-child(3) {
+  flex-basis: 100%;
+}
+
+.sidebar-project-facts dt {
+  color: var(--muted-text-color);
+}
+
+.sidebar-project-facts dd {
+  margin: 2px 0 0;
+}
+
+.sidebar-project-contents h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.sidebar-project-contents ul {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-project-contents button {
+  position: relative;
+  padding: 4px 4px 4px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted-text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.sidebar-project-contents button:hover,
+.sidebar-project-contents button.is-active {
+  color: var(--text-color);
+}
+
+.sidebar-project-contents button.is-active::before {
+  position: absolute;
+  top: calc(50% - 2.5px);
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.sidebar-project-contents button:focus-visible {
+  outline: 2px solid var(--muted-text-color);
 }
 
 .sidebar-social-links {
@@ -424,9 +590,38 @@
   }
 }
 
+@media (min-width: 1024px) and (max-height: 780px) {
+  .sidebar-profile-area {
+    padding-top: 16px;
+  }
+
+  .profile-avatar-button {
+    width: 100px;
+  }
+
+  .profile-mascot {
+    --mascot-size: 100px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 620px) {
+  .sidebar-project,
+  .sidebar-project-facts {
+    gap: 12px 18px;
+  }
+
+  .sidebar .contact-note-section.is-sidebar-note {
+    display: none;
+  }
+}
+
 @media (min-width: 481px) and (max-width: 1023px) {
   .profile-avatar-button {
     width: clamp(140px, 24vw, 180px);
+  }
+
+  .profile-mascot {
+    --mascot-size: clamp(140px, 24vw, 180px);
   }
 
   .sidebar-profile-area {
@@ -437,6 +632,10 @@
 @media (max-width: 480px) {
   .profile-avatar-button {
     width: clamp(150px, 42vw, 170px);
+  }
+
+  .profile-mascot {
+    --mascot-size: clamp(150px, 42vw, 170px);
   }
 }
 

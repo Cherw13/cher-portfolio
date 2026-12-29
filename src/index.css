@@ -31,6 +31,7 @@ textarea {
   --text-color: #111111;
   --muted-text-color: #737373;
   --control-hover: #f0f0f0;
+  --accent-color: #3268eb;
 
   min-height: 100vh;
   background: var(--page-background);

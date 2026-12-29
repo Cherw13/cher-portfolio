@@ -2,6 +2,11 @@
   padding: 28px 36px 48px;
 }
 
+/* The default dark --control-hover matches the panel, which hides resting surfaces. */
+.app-shell[data-theme='dark'] .about-page {
+  --control-hover: #2e2e2e;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
@@ -91,11 +96,10 @@
 
 .about-experience-image {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
   aspect-ratio: 3 / 2;
   place-items: center;
-  overflow: hidden;
-  border-radius: 10px;
-  background: transparent;
 }
 
 .about-experience-image img {

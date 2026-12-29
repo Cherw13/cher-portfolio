@@ -26,11 +26,16 @@ function PortfolioCursor() {
       cursor.classList.toggle('is-over-cover', Boolean(cover))
     }
 
+    // The card under the pointer is gone once its project page opens.
+    const handleClick = () => cursorRef.current?.classList.remove('is-over-cover')
+
+    window.addEventListener('click', handleClick)
     window.addEventListener('pointermove', handlePointerMove)
     window.addEventListener('pointerleave', hideCursor)
     window.addEventListener('blur', hideCursor)
 
     return () => {
+      window.removeEventListener('click', handleClick)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerleave', hideCursor)
       window.removeEventListener('blur', hideCursor)

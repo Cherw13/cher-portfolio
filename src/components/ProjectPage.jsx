@@ -1,40 +1,55 @@
+import ProjectCover from './ProjectCover'
+import ProjectSection from './ProjectSection'
+import ProjectSummary from './ProjectSummary'
+import { projectSections } from '../data/projects'
 import '../styles/project-page.css'
 
-function ProjectPage({ project }) {
-  return (
-    <section className="project-page" aria-label={`${project.name} project`}>
-      <div className="project-page-heading">
-        <div>
+function ProjectPage({ project, header }) {
+  const { caseStudy, wideCover } = project
+  const cover = <ProjectCover project={project} classPrefix="project-page" />
+
+  if (!caseStudy) {
+    return (
+      <article className="project-page" aria-label={`${project.name} project`}>
+        {cover}
+        <div className="project-page-heading">
           <h2 className="project-page-title">{project.name}</h2>
           <p className="project-page-metadata">{project.metadata}</p>
         </div>
-      </div>
-      {project.coverText ? (
-        <div className="project-page-text-cover" role="img" aria-label={`${project.name} project cover`}>
-          <span className="playground-cover-label">{project.coverText}</span>
+      </article>
+    )
+  }
+
+  return (
+    <article className="project-card-stack" aria-label={`${project.name} project`}>
+      <div className="project-card">
+        {header}
+        <div className="project-page">
+          {wideCover ? (
+            <div
+              className="project-page-wide-cover"
+              style={{
+                '--cover-background': wideCover.background,
+                '--cover-scale': wideCover.scale,
+                '--cover-shift': wideCover.shift,
+              }}
+            >
+              {cover}
+            </div>
+          ) : (
+            cover
+          )}
+          <ProjectSummary summary={caseStudy.summary} metrics={caseStudy.metrics} />
         </div>
-      ) : project.imageSrc ? (
-        <img
-          className="project-page-cover"
-          src={project.imageSrc}
-          alt={`${project.name} project cover`}
+      </div>
+      {projectSections.map((section) => (
+        <ProjectSection
+          key={section.id}
+          section={section}
+          content={caseStudy.sections?.[section.id]}
         />
-      ) : (
-        <video
-          className="project-page-cover"
-          aria-label={`${project.name} project cover`}
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster={project.poster}
-          preload="metadata"
-        >
-          <source src={project.videoSrc} type="video/mp4" />
-          Your browser does not support video playback.
-        </video>
-      )}
-    </section>
+      ))}
+    </article>
   )
 }
 

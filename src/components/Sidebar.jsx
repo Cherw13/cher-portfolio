@@ -7,9 +7,7 @@ import '../styles/sidebar.css'
 import '../styles/portfolio-navigation.css'
 
 function Sidebar({ activePage, onNavigate }) {
-  const [projectsExpanded, setProjectsExpanded] = useState(
-    () => projects.some((project) => project.id === activePage),
-  )
+  const [projectsExpanded, setProjectsExpanded] = useState(false)
   const projectActive = projects.some((project) => project.id === activePage)
 
   return (
@@ -44,7 +42,10 @@ function Sidebar({ activePage, onNavigate }) {
                   type="button"
                   aria-current={activePage === project.id ? 'page' : undefined}
                   tabIndex={projectsExpanded ? 0 : -1}
-                  onClick={() => onNavigate(project.id)}
+                  onClick={() => {
+                    setProjectsExpanded(false)
+                    onNavigate(project.id)
+                  }}
                 >
                   {project.name}
                 </button>
@@ -60,7 +61,7 @@ function Sidebar({ activePage, onNavigate }) {
         />
       </nav>
       <div className="sidebar-profile-area">
-        <UserProfile onNavigate={onNavigate} />
+        <UserProfile activePage={activePage} onNavigate={onNavigate} />
       </div>
     </aside>
   )
