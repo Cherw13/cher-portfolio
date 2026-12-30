@@ -15,7 +15,9 @@ export const sectionElementId = (id) => `section-${id}`
 // Leave out role, timeline or tools and that label is hidden. Add `summary` (the TL;DR)
 // and `metrics` ([{ value, label }]) to replace the "coming soon" placeholders.
 // `sections` holds page content keyed by projectSections id: { heading, paragraphs, areas }.
-// Give an area an `image` path and `imageAlt` to replace its empty box.
+// Give an area an `image` path and `imageAlt`, or `tokens` ([{ icon, name, value }]), to fill
+// its box. Images sit centered near the top and run off the bottom edge.
+// `passwordGate` hides every section after `after` until the visitor enters `password`.
 // `wideCover` fits the 16:9 cover into the wide desktop banner: `scale` is the cover's
 // height relative to the banner, `shift` nudges it vertically, and `background` fills the
 // sides. The *-wide-bg.jpg files are the covers with their backgrounds mirrored outward.
@@ -40,6 +42,7 @@ const projects = [
         { value: '5', label: 'teams supported in their space for improved semantic library' },
         { value: '90%', label: 'teams use the core library in their code and design' },
       ],
+      passwordGate: { after: 'context', password: 'demo' },
       sections: {
         context: {
           heading: 'Strengthening DSG’s design system to be more scalable, practical, and accessible',
@@ -53,16 +56,25 @@ const projects = [
               title: 'Semantic Content Framework',
               description:
                 'Standardized fulfillment messaging across app and e-commerce through semantic content variables',
+              image: '/images/semantic-content-framework.png',
+              imageAlt:
+                'Fulfillment options for Ship, Free Store Pickup and Same Day Delivery, with Free Store Pickup selected',
             },
             {
               title: 'DSG Core Library',
               description:
-                'Refined components, variables and tokens to support evolving product context',
+                'Refined components, variables, and color tokens to support evolving product context',
+              tokens: [
+                { icon: 'variable', name: 'Token size', value: '64 px' },
+                { icon: 'type', name: 'Large size', value: '96 px' },
+              ],
             },
             {
               title: 'Documentation Experience',
               description:
                 'Turn component and asset specifications into intuitive documentation for designers, engineers, and product teams',
+              image: '/images/documentation-experience.png',
+              imageAlt: 'Data Visualization documentation page with color pairing guidance and sample charts',
             },
           ],
         },

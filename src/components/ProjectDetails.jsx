@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { projectSections, sectionElementId } from '../data/projects'
-
-// The content panel scrolls on desktop; the whole document scrolls on small screens.
-function getScroller() {
-  const panel = document.querySelector('.content-page-scroll')
-  const panelScrolls = panel && getComputedStyle(panel).overflowY === 'auto'
-
-  return panelScrolls
-    ? { scroller: panel, top: panel.getBoundingClientRect().top }
-    : { scroller: document.documentElement, top: 0 }
-}
+import { getScroller, scrollToElement } from '../utils/scrollToElement'
 
 // Tracks which project section is being read. Listens in the capture phase to catch
 // scrolling from either scroller.
@@ -52,16 +43,10 @@ function useActiveSection() {
   const goToSection = (id) => {
     clickedRef.current = true
     setActiveSection(id)
-    const element = document.getElementById(sectionElementId(id))
-    if (!element) return
-
-    // scrollIntoView would also nudge the clipped panels around the scroller.
-    const { scroller, top } = getScroller()
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    scroller.scrollTo({
-      top: scroller.scrollTop + element.getBoundingClientRect().top - top,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    })
+    // Sections still behind the password lead to the gate instead.
+    const element =
+      document.getElementById(sectionElementId(id)) ?? document.getElementById('password-gate')
+    if (element) scrollToElement(element)
   }
 
   return [activeSection, goToSection]

@@ -1,8 +1,34 @@
 import { sectionElementId } from '../data/projects'
 
-function ProjectSection({ section, content }) {
+function TokenIcon({ icon }) {
   return (
-    <section className="project-card project-section" id={sectionElementId(section.id)}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {icon === 'type' ? (
+        <path d="M2 5h12M8 5v14M14 11h8M18 11v8" />
+      ) : (
+        <>
+          <path d="M12 2l8.7 5v10L12 22l-8.7-5V7z" />
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+function ProjectSection({ section, content, revealed = false }) {
+  return (
+    <section
+      className={`project-card project-section${revealed ? ' is-revealed' : ''}`}
+      id={sectionElementId(section.id)}
+      tabIndex={revealed ? -1 : undefined}
+    >
       {content ? (
         <>
           <div className="project-section-intro">
@@ -22,6 +48,13 @@ function ProjectSection({ section, content }) {
                 <li key={area.title}>
                   <div className="project-area-media">
                     {area.image && <img src={area.image} alt={area.imageAlt ?? ''} loading="lazy" />}
+                    {area.tokens?.map((token) => (
+                      <div className="project-token" key={token.name}>
+                        <TokenIcon icon={token.icon} />
+                        <strong>{token.name}</strong>
+                        <span>{token.value}</span>
+                      </div>
+                    ))}
                   </div>
                   <h4>{area.title}</h4>
                   <p>{area.description}</p>

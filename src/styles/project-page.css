@@ -166,6 +166,11 @@
 }
 
 .project-area-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  container-type: inline-size;
   aspect-ratio: 268 / 194;
   overflow: hidden;
   border-radius: 12px;
@@ -178,9 +183,46 @@
 
 .project-area-media img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  flex: none;
+  align-self: center;
+  width: 80%;
+  height: auto;
+  margin: 11.5% 0 auto;
+}
+
+/* Token labels scale with the box and stay white in both themes, like the images. */
+.project-token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 63cqw;
+  height: 20cqw;
+  color: #141414;
+  background: #ffffff;
+  font-size: 4.8cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.project-token + .project-token {
+  margin-top: 8cqw;
+}
+
+.project-token svg {
+  width: 5.6cqw;
+  height: 5.6cqw;
+  margin-right: 3.4cqw;
+}
+
+.project-token strong {
+  font-weight: 700;
+}
+
+.project-token span {
+  margin-left: 3.8cqw;
+  padding: 1.6cqw 0 1.6cqw 3.8cqw;
+  border-left: 1px solid #e4e4e4;
+  color: #555555;
 }
 
 .project-areas h4 {
